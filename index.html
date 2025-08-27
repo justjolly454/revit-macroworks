@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Revit Automation Efforts</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 40px;
+      background-color: #000;
+      color: #fff;
+      position: relative;
+    }
+
+    .logo-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fff;
+      padding: 15px 40px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+
+    .logo-left img,
+    .logo-right img {
+      width: 160px;
+      height: auto;
+    }
+
+    .title-center {
+      flex: 1;
+      text-align: center;
+      color: #000;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .intro-section {
+      max-width: 800px;
+      margin: 40px auto;
+      background-color: #111;
+      padding: 20px;
+      border: 1px solid #ffa500;
+    }
+
+    .intro-section h3 {
+      color: #ffa500;
+      margin-bottom: 10px;
+    }
+
+    .intro-section p {
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+
+    .comparison-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 40px auto 20px;
+      max-width: 800px;
+    }
+
+    .comparison-header h2 {
+      color: #ffa500;
+      margin: 0;
+    }
+
+    .play-button button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #ffa500;
+      color: #000;
+      border: none;
+      cursor: pointer;
+    }
+
+    .video-comparison {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .video-box {
+      width: 45%;
+      text-align: center;
+      background-color: #111;
+      padding: 10px;
+      border: 1px solid #ffa500;
+    }
+
+    .video-box h3 {
+      font-weight: 600;
+      color: #ffa500;
+      margin-bottom: 10px;
+    }
+
+    .timestamp {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #ffa500;
+    }
+
+    .blink {
+      animation: blink 1s step-start infinite;
+      color: #ff4500;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .bottom-strip {
+      background-color: #ffa500;
+      color: #000;
+      text-align: center;
+      padding: 15px;
+      font-weight: bold;
+      margin-top: 60px;
+    }
+
+    .feedback {
+      text-align: center;
+      margin-top: 40px;
+      color: #ccc;
+    }
+
+    .feedback a {
+      color: #ffa500;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo-strip">
+    <div class="logo-left">
+      <img src="Revit.png" alt="Revit Logo">
+    </div>
+    <div class="title-center">
+      Revit Automation Efforts – Macro for Placing Dimensions in Revit
+    </div>
+    <div class="logo-right">
+      <img src="PNG Logo-Orange.png" alt="Victaulic Logo">
+    </div>
+  </div>
+
+  <div class="intro-section">
+    <h3>1. Objective of the Automation</h3>
+    <p>This macro was developed to automate the placement of dimensions in Revit, reducing repetitive manual effort and improving consistency across drawings.</p>
+
+    <h3>2. Time Saved</h3>
+    <p>The manual method takes approximately 30 seconds per instance. The macro reduces this to around 10 seconds, saving ~20 seconds per use.</p>
+
+    <h3>3. Tools Used</h3>
+    <p>The automation was built using Revit Macros, with guidance and support from Microsoft Copilot for scripting and optimization.</p>
+
+    <h3>4. My Contribution</h3>
+    <p>This initiative was taken voluntarily during my free time, without affecting regular work responsibilities. It reflects a proactive effort to improve team efficiency.</p>
+  </div>
+
+  <div class="comparison-header">
+    <h2>Comparison: Manual vs Automatic Method</h2>
+    <div class="play-button">
+      <button onclick="playBothVideos()">▶ Play Both Videos</button>
+    </div>
+  </div>
+
+  <div class="video-comparison">
+    <div class="video-box">
+      <h3>Manual Method</h3>
+      <video id="manualVideo" width="100%">
+        <source src="Manual method.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div id="manualTimestamp" class="timestamp">Timestamp: 0s</div>
+    </div>
+    <div class="video-box">
+      <h3>Using Revit Macros</h3>
+      <video id="autoVideo" width="100%">
+        <source src="Automatic method.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div id="autoTimestamp" class="timestamp">Timestamp: 0s</div>
+    </div>
+  </div>
+
+  <div class="feedback">
+    <p>Have feedback or suggestions? Feel free to reach out via email at <a href="mailto:justin.jolly@victaulic.com">justin.jolly@victaulic.com</a></p>
+  </div>
+
+  <div class="bottom-strip">
+    <!-- Optional footer content -->
+  </div>
+
+  <script>
+    const manualVideo = document.getElementById("manualVideo");
+    const autoVideo = document.getElementById("autoVideo");
+    const manualTimestamp = document.getElementById("manualTimestamp");
+    const autoTimestamp = document.getElementById("autoTimestamp");
+
+    function playBothVideos() {
+      manualVideo.playbackRate = 1;
+      autoVideo.playbackRate = 1;
+
+      manualVideo.play();
+      autoVideo.play();
+
+      let manualTime = 0;
+      let autoTime = 0;
+      let autoEnded = false;
+
+      const interval = setInterval(() => {
+        manualTime += 1;
+        autoTime += 1;
+
+        if (manualTime <= 30) {
+          manualTimestamp.textContent = `Timestamp: ${Math.floor(manualTime)}s`;
+        }
+
+        if (autoTime <= 10) {
+          autoTimestamp.textContent = `Timestamp: ${Math.floor(autoTime)}s`;
+        }
+
+        if (autoTime >= 10 && !autoEnded) {
+          autoTimestamp.classList.add("blink");
+          autoEnded = true;
+        }
+
+        if (manualTime >= 30) {
+          clearInterval(interval);
+        }
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>
